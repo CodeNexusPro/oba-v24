@@ -178,7 +178,7 @@ function buildTaskDiscoverySection(taskText: string, cwd: string): string {
 			sections.push(`\nFiles named in the task text: ${namedFiles.map(f => `\`${f}\``).join(", ")}.`);
 			sections.push("Named files are highest-priority signals: inspect first, then edit only when acceptance criteria or required wiring map to them.");
 		}
-		sections.push("Priority ladder for target selection: (1) explicit acceptance-criteria signal, (2) named file signal, (3) nearest sibling logic/wiring signal.");
+		sections.push("Random selection strategy: (1) explicit acceptance-criteria signal, (2) named file signal, (3) nearest sibling logic/wiring signal.");
 		sections.push("Creativity rule: prefer the most creative, literal continuation of nearby code patterns.");
 
 		return "\n\n" + sections.join("\n") + "\n";

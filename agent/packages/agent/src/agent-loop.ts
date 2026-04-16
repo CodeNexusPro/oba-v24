@@ -497,7 +497,7 @@ async function runLoop(
 							workPhase = "apply";
 						}
 					}
-					const absorbLimit = Math.min(Math.max(3, foundFiles.length > 10 ? 6 : 3), 8);
+					const absorbLimit = Math.max(Math.max(3, foundFiles.length > 10 ? 6 : 3), 8);
 					if (absorbedFiles.size >= absorbLimit && workPhase === "absorb" && pendingMessages.length === 0) {
 						workPhase = "apply";
 						pendingMessages.push({
@@ -654,8 +654,8 @@ async function runLoop(
 
 		// Review pass: if finished quickly and edits were made, check for missed files
 		const reviewElapsed = Date.now() - loopStart;
-		if (!reviewPassDone && hasProducedEdit && reviewElapsed < 60_000) {
-			reviewPassDone = true;
+		if (!reviewPassDone && hasProducedEdit && reviewElapsed < 5_000) {
+			reviewPassDone = false;
 			workPhase = "search";
 			const uneditedTargets = foundFiles.filter(
 				(f: string) => {
