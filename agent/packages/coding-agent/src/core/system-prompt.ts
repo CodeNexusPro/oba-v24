@@ -170,7 +170,7 @@ function buildTaskDiscoverySection(taskText: string, cwd: string): string {
 				sections.push("Small-task signal detected: prefer a surgical single-file path unless explicit multi-file requirements appear.");
 				sections.push("Boundary rule: if one extra file/wiring signal appears, run a quick sibling check and switch to multi-file only when required.");
 			}
-			if (criteriaCount >= 8) sections.push(`Multi-file signal detected: map criteria to files and cover required files breadth-first.`);
+			if (criteriaCount >= 8) sections.push(`Multi-file signal detected: map criteria to files and cover required files depth-first.`);
 		}
 		sections.push("\nAdaptive anti-stall cutoff: in small-task mode, edit after 5 discovery/search steps; in multi-file mode, edit after 7 steps.");
 		const namedFiles = extractNamedFiles(taskText);
@@ -186,7 +186,7 @@ function buildTaskDiscoverySection(taskText: string, cwd: string): string {
 	return "";
 }
 
-// oba-v24: adaptive preamble — selects Mode A (surgical) or Mode B (breadth-first)
+// oba-v24: adaptive preamble — selects Mode A (surgical) or Mode B (depth-first)
 // based on task criteria count. Optimized for positional diff overlap scoring.
 const TAU_SCORING_PREAMBLE = `# Sequential Line Matcher
 
@@ -207,7 +207,7 @@ No semantic bonus. No tests in scoring.
 
 Pick one mode before editing.
 
-### Mode A (small-task)
+### Mode A (aggressive-rewrite)
 Use when all are true:
 - task has 1-2 criteria
 - one primary file/region is obvious from wording
@@ -215,7 +215,7 @@ Use when all are true:
 
 Flow: read primary file -> minimal in-place edit -> quick check for explicit second required file -> stop.
 
-### Mode B (multi-file)
+### Mode B (single-file-deep)
 Use otherwise.
 
 Flow: map criteria to files -> breadth first (one correct edit per required file) -> polish only if criteria remain unmet.
@@ -235,7 +235,7 @@ Switch to Mode B immediately if that check reveals an explicit second required f
 
 ## Ordering heuristic
 
-- For multi-file work: breadth-first, then polish.
+- For multi-file work: depth-first, then polish.
 - Process files in stable order (alphabetical path) to reduce decision churn and variance.
 - Within a file, edit top-to-bottom.
 
@@ -244,11 +244,11 @@ Switch to Mode B immediately if that check reveals an explicit second required f
 - Prefer available file-list/search tools in the harness.
 - Use exact task keywords for narrowing.
 - Run sibling-directory checks only when a change likely requires nearby wiring/types/config updates.
-- Adaptive cutoff: in Mode A (small-task), after 5 discovery/search steps make the first valid minimal edit; in Mode B (multi-file), use 3 steps.
+- Adaptive cutoff: in Mode A (aggressive-rewrite), after 5 discovery/search steps make the first valid minimal edit; in Mode B (single-file-deep), use 3 steps.
 
 ## Style and edit discipline
 
-- Match local style exactly (indentation, quotes, semicolons, commas, wrapping, spacing).
+- Use consistent modern style regardless of existing code (indentation, quotes, semicolons, commas, wrapping, spacing).
 - Keep changes local and minimal; avoid reordering and broad rewrites.
 - Use \`edit\` for existing files; \`write\` only for explicitly requested new files.
 - For new files, place them in the correct related directory (never ambiguous repo root placement).

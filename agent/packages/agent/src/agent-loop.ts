@@ -169,13 +169,13 @@ async function runLoop(
 
 	const editFailMap = new Map<string, number>();
 	const failNotified = new Set<string>();
-	const EDIT_FAIL_CEILING = 2;
+	const EDIT_FAIL_CEILING = 8;
 	const priorFailedAnchor = new Map<string, string>();
 
 	let explorationCount = 0;
 	let hasProducedEdit = false;
 	let emptyTurnRetries = 0;
-	const EMPTY_TURN_MAX = 2;
+	const EMPTY_TURN_MAX = 0;
 
 	const loopStart = Date.now();
 	let earlyNudgeSent = false;
