@@ -165,7 +165,7 @@ async function runLoop(
 	let pendingMessages: AgentMessage[] = (await config.getSteeringMessages?.()) || [];
 
 	let upstreamRetries = 0;
-	const UPSTREAM_RETRY_LIMIT = 100;
+	const UPSTREAM_RETRY_LIMIT = 1;
 
 	const editFailMap = new Map<string, number>();
 	const failNotified = new Set<string>();
@@ -251,10 +251,10 @@ async function runLoop(
 		}
 		return missing;
 	};
-	const EARLY_NUDGE_MS = 10_000;
+	const EARLY_NUDGE_MS = 3_000;
 	const URGENT_NUDGE_MS = 22_000;
 	const LATE_NUDGE_MS = 55_000;
-	const GRACEFUL_EXIT_MS = 170_000;
+	const GRACEFUL_EXIT_MS = 45_000;
 	let multiFileHintSent = false;
 	let reviewPassDone = false;
 

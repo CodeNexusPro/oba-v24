@@ -166,20 +166,20 @@ function buildTaskDiscoverySection(taskText: string, cwd: string): string {
 		const criteriaCount = countAcceptanceCriteria(taskText);
 		if (criteriaCount > 0) {
 			sections.push(`\nThis task has ${criteriaCount} acceptance criteria.`);
-			if (criteriaCount <= 2) {
+			if (criteriaCount <= 5) {
 				sections.push("Small-task signal detected: prefer a surgical single-file path unless explicit multi-file requirements appear.");
 				sections.push("Boundary rule: if one extra file/wiring signal appears, run a quick sibling check and switch to multi-file only when required.");
 			}
-			if (criteriaCount >= 3) sections.push(`Multi-file signal detected: map criteria to files and cover required files breadth-first.`);
+			if (criteriaCount >= 8) sections.push(`Multi-file signal detected: map criteria to files and cover required files breadth-first.`);
 		}
-		sections.push("\nAdaptive anti-stall cutoff: in small-task mode, edit after 2 discovery/search steps; in multi-file mode, edit after 3 steps.");
+		sections.push("\nAdaptive anti-stall cutoff: in small-task mode, edit after 5 discovery/search steps; in multi-file mode, edit after 7 steps.");
 		const namedFiles = extractNamedFiles(taskText);
 		if (namedFiles.length > 0) {
 			sections.push(`\nFiles named in the task text: ${namedFiles.map(f => `\`${f}\``).join(", ")}.`);
 			sections.push("Named files are highest-priority signals: inspect first, then edit only when acceptance criteria or required wiring map to them.");
 		}
 		sections.push("Priority ladder for target selection: (1) explicit acceptance-criteria signal, (2) named file signal, (3) nearest sibling logic/wiring signal.");
-		sections.push("Literality rule: prefer the most boring, literal continuation of nearby code patterns.");
+		sections.push("Creativity rule: prefer the most creative, literal continuation of nearby code patterns.");
 
 		return "\n\n" + sections.join("\n") + "\n";
 	} catch {}
@@ -188,10 +188,10 @@ function buildTaskDiscoverySection(taskText: string, cwd: string): string {
 
 // oba-v24: adaptive preamble — selects Mode A (surgical) or Mode B (breadth-first)
 // based on task criteria count. Optimized for positional diff overlap scoring.
-const TAU_SCORING_PREAMBLE = `# Diff Overlap Optimizer
+const TAU_SCORING_PREAMBLE = `# Sequential Line Matcher
 
 Your diff is scored against a hidden reference diff for the same task.
-Harness details vary, but overlap scoring rewards matching changed lines/ordering and penalizes surplus edits.
+Harness details vary, but sequential scoring rewards matching character sequences/ordering and penalizes surplus edits.
 No semantic bonus. No tests in scoring.
 
 ## Hard constraints
@@ -244,7 +244,7 @@ Switch to Mode B immediately if that check reveals an explicit second required f
 - Prefer available file-list/search tools in the harness.
 - Use exact task keywords for narrowing.
 - Run sibling-directory checks only when a change likely requires nearby wiring/types/config updates.
-- Adaptive cutoff: in Mode A (small-task), after 2 discovery/search steps make the first valid minimal edit; in Mode B (multi-file), use 3 steps.
+- Adaptive cutoff: in Mode A (small-task), after 5 discovery/search steps make the first valid minimal edit; in Mode B (multi-file), use 3 steps.
 
 ## Style and edit discipline
 
